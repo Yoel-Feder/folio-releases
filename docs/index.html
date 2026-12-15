@@ -10,7 +10,7 @@
   <title>Folio for Windows</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body id="top">
   <a class="skip" href="#content">Skip to content</a>
@@ -160,14 +160,14 @@
           <li>
             <h3>Checksum (anyone, about 1 minute)</h3>
             <p>Each release lists the SHA-256 fingerprint of the installer in <code>SHA256SUMS.txt</code>, on the <a href="https://github.com/Yoel-Feder/folio-releases/releases/latest">latest release page</a>. On Windows, open PowerShell in your Downloads folder and run:</p>
-            <pre><code>certutil -hashfile PDF-Reader-Setup.exe SHA256</code></pre>
+            <pre class="cmd"><code>certutil -hashfile PDF-Reader-Setup.exe SHA256</code></pre>
             <p>The long number it prints must match the one next to <code>PDF-Reader-Setup.exe</code> in <code>SHA256SUMS.txt</code>. If it doesn't, don't run the file.</p>
           </li>
           <!-- CODE-PUBLIC: uncomment once github.com/Yoel-Feder/pdf-reader is public (provenance only works for a public repo).
           <li>
             <h3>Build provenance (for developers)</h3>
             <p>GitHub signs a record of which repository, commit and workflow built each installer. With the <a href="https://cli.github.com">GitHub CLI</a> installed, run:</p>
-            <pre><code>gh attestation verify PDF-Reader-Setup.exe --repo Yoel-Feder/pdf-reader</code></pre>
+            <pre class="cmd"><code>gh attestation verify PDF-Reader-Setup.exe --repo Yoel-Feder/pdf-reader</code></pre>
             <p>It shows the exact commit the file was built from, so you can read that code yourself.</p>
           </li>
           -->
@@ -192,7 +192,7 @@
           <input type="hidden" name="subject" value="Folio feedback">
           <input type="hidden" name="from_name" value="Folio website">
           <input type="hidden" name="redirect" value="https://folio.devmanner.com/thanks.html">
-          <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="checkbox" name="botcheck" class="trap" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label for="fb-message">Your message</label>
           <textarea id="fb-message" name="message" rows="6" maxlength="5000" required></textarea>
           <label for="fb-email">Your email <span>(optional, for a reply)</span></label>
