@@ -376,16 +376,40 @@ footer {
   list-style: none;
   margin: 0;
   padding: 0;
+  counter-reset: step;
   display: grid;
   gap: 0.75rem;
 }
 
 .steps li {
-  padding: 1.15rem 1.25rem;
+  position: relative;
+  padding: 1.15rem 1.25rem 1.2rem 3.6rem;
   background: var(--field);
   border: 1px solid var(--line);
   border-radius: 16px;
   min-width: 0;
+}
+
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0.95rem;
+  top: 1.1rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--coral);
+  color: var(--ink);
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.8rem;
+  text-align: center;
+}
+
+.steps li p {
+  color: var(--muted);
 }
 
 .steps li p + p,
@@ -399,11 +423,26 @@ code {
 }
 
 pre {
-  margin: 0.7rem 0;
-  padding: 0.8rem 1rem;
-  background: var(--soft);
-  border-radius: 10px;
+  margin: 0.8rem 0;
+  padding: 0.85rem 1.1rem;
+  background: var(--ink);
+  color: #fff6f4;
+  border-radius: 12px;
   overflow-x: auto;
+}
+
+.cmd code {
+  user-select: all;
+  cursor: text;
+}
+
+.cmd::after {
+  content: "Click to select, then Ctrl+C";
+  display: block;
+  margin-top: 0.35rem;
+  color: #c9b8b4;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.8rem;
 }
 
 .code-link {
@@ -413,6 +452,7 @@ pre {
 
 .feedback {
   display: grid;
+  grid-template-columns: 1fr;
   gap: 0.45rem;
   max-width: 40rem;
   padding: 1.25rem;
@@ -422,6 +462,7 @@ pre {
 }
 
 .feedback label {
+  display: block;
   font-weight: 600;
   margin-top: 0.4rem;
 }
@@ -440,6 +481,13 @@ pre {
   border: 1px solid #d9c6c1;
   border-radius: 10px;
   background: var(--field);
+  display: block;
+}
+
+.feedback textarea:focus,
+.feedback input[type="email"]:focus {
+  outline: 3px solid rgba(255, 90, 78, 0.35);
+  border-color: var(--coral);
 }
 
 .feedback textarea {
@@ -447,7 +495,7 @@ pre {
 }
 
 .feedback .trap {
-  display: none;
+  display: none !important;
 }
 
 .feedback button {
@@ -462,6 +510,7 @@ pre {
   font-weight: 800;
   font-size: 1.1rem;
   cursor: pointer;
+  box-shadow: 0 10px 22px rgba(255, 90, 78, 0.25);
 }
 
 .feedback button:hover {
