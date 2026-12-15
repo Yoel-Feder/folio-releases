@@ -28,6 +28,8 @@
       <nav aria-label="On this page">
         <a href="#features">Features</a>
         <a href="#install">Install</a>
+        <a href="#verify">Check your download</a>
+        <a href="#feedback">Feedback</a>
       </nav>
     </div>
   </header>
@@ -149,6 +151,55 @@
           <li>Windows may say it protected your PC. Click More info, then Run anyway.</li>
           <li>Set as default: right-click a PDF &gt; Open with &gt; Choose another app &gt; Folio &gt; Always.</li>
         </ol>
+      </section>
+
+      <section class="block steps" id="verify" aria-labelledby="verify-title">
+        <h2 id="verify-title">Check your download</h2>
+        <p class="lead">You don't have to take our word for it. Folio is built by GitHub Actions straight from its source code, and every download can be checked.</p>
+        <ol>
+          <li>
+            <h3>Checksum (anyone, about 1 minute)</h3>
+            <p>Each release lists the SHA-256 fingerprint of the installer in <code>SHA256SUMS.txt</code>, on the <a href="https://github.com/Yoel-Feder/folio-releases/releases/latest">latest release page</a>. On Windows, open PowerShell in your Downloads folder and run:</p>
+            <pre><code>certutil -hashfile PDF-Reader-Setup.exe SHA256</code></pre>
+            <p>The long number it prints must match the one next to <code>PDF-Reader-Setup.exe</code> in <code>SHA256SUMS.txt</code>. If it doesn't, don't run the file.</p>
+          </li>
+          <!-- CODE-PUBLIC: uncomment once github.com/Yoel-Feder/pdf-reader is public (provenance only works for a public repo).
+          <li>
+            <h3>Build provenance (for developers)</h3>
+            <p>GitHub signs a record of which repository, commit and workflow built each installer. With the <a href="https://cli.github.com">GitHub CLI</a> installed, run:</p>
+            <pre><code>gh attestation verify PDF-Reader-Setup.exe --repo Yoel-Feder/pdf-reader</code></pre>
+            <p>It shows the exact commit the file was built from, so you can read that code yourself.</p>
+          </li>
+          -->
+          <li>
+            <h3>Updates inside Folio</h3>
+            <p>Folio only installs an update that is signed with Folio's private key, and it refuses anything else. Updates are always optional: Folio asks first.</p>
+          </li>
+        </ol>
+        <!-- CODE-PUBLIC: uncomment once the code repo is public.
+        <p class="code-link"><a href="https://github.com/Yoel-Feder/pdf-reader">View the code on GitHub</a></p>
+        -->
+      </section>
+
+      <section class="block" id="feedback" aria-labelledby="feedback-title">
+        <h2 id="feedback-title">Send feedback</h2>
+        <p class="lead">Found a bug or have an idea? Tell us here. Leave an email only if you'd like a reply.</p>
+        <!-- Sent through Web3Forms (plain form post, no scripts). The access key only lets
+             this form deliver to its owner's inbox; Web3Forms designs it to be public, and
+             the inbox address never appears in this page. -->
+        <form class="feedback" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="0a8cac30-b922-4d49-bf66-c0402eb025b6">
+          <input type="hidden" name="subject" value="Folio feedback">
+          <input type="hidden" name="from_name" value="Folio website">
+          <input type="hidden" name="redirect" value="https://folio.devmanner.com/thanks.html">
+          <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label for="fb-message">Your message</label>
+          <textarea id="fb-message" name="message" rows="6" maxlength="5000" required></textarea>
+          <label for="fb-email">Your email <span>(optional, for a reply)</span></label>
+          <input id="fb-email" type="email" name="email" maxlength="200" autocomplete="email">
+          <button type="submit">Send feedback</button>
+          <p class="fine">Your message goes through <a href="https://web3forms.com">Web3Forms</a>, a form service, to the Folio developer. We only receive what you type here.</p>
+        </form>
       </section>
     </div>
   </main>

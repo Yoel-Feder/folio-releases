@@ -365,3 +365,111 @@ footer {
     scroll-behavior: auto;
   }
 }
+
+.lead {
+  color: var(--muted);
+  max-width: 40em;
+  margin-bottom: 1.2rem;
+}
+
+.steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.steps li {
+  padding: 1.15rem 1.25rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  min-width: 0;
+}
+
+.steps li p + p,
+.steps li pre + p {
+  margin-top: 0.6rem;
+}
+
+code {
+  font-family: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  font-size: 0.92em;
+}
+
+pre {
+  margin: 0.7rem 0;
+  padding: 0.8rem 1rem;
+  background: var(--soft);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.code-link {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.feedback {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 40rem;
+  padding: 1.25rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.feedback label {
+  font-weight: 600;
+  margin-top: 0.4rem;
+}
+
+.feedback label span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.feedback textarea,
+.feedback input[type="email"] {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #d9c6c1;
+  border-radius: 10px;
+  background: var(--field);
+}
+
+.feedback textarea {
+  resize: vertical;
+}
+
+.feedback .trap {
+  display: none;
+}
+
+.feedback button {
+  justify-self: start;
+  margin-top: 0.8rem;
+  padding: 0.7rem 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--ink);
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.feedback button:hover {
+  background: var(--coral-hover);
+}
+
+.fine {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
