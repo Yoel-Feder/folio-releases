@@ -1,0 +1,367 @@
+/* Nunito by The Nunito Project Authors, SIL Open Font License 1.1.
+   License: fonts/OFL.txt */
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/nunito-800.woff2") format("woff2");
+}
+
+:root {
+  --coral: #ff5a4e;
+  --coral-hover: #ff4d40;
+  --ink: #241c1a;
+  --muted: #5e5552;
+  --paper: #fff6f4;
+  --line: #f0e2de;
+  --soft: #ffe8e4;
+  --field: #fff;
+  --shadow: 0 16px 36px rgba(70, 32, 26, 0.08);
+  --content: 1080px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(820px 420px at 50% -60px, rgba(255, 90, 78, 0.18), transparent 70%);
+  background-repeat: no-repeat;
+  border-top: 6px solid var(--coral);
+  font-family: "Segoe UI", "Segoe UI Variable", system-ui, -apple-system, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color-scheme: light;
+}
+
+h1,
+h2,
+h3,
+.wordmark,
+.download {
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 2;
+  background: var(--field);
+  color: var(--ink);
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(var(--content), calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+header {
+  padding: 1.15rem 0 0.25rem;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+}
+
+.mark {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+.wordmark {
+  font-size: 1.5rem;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.hero {
+  text-align: center;
+  padding: 2.6rem 0 0.25rem;
+}
+
+h1 {
+  font-size: clamp(3.1rem, 8vw, 5.4rem);
+}
+
+.tagline {
+  margin: 0.85rem auto 0;
+  max-width: 22em;
+  color: var(--muted);
+  font-size: clamp(1.12rem, 2.5vw, 1.35rem);
+  text-wrap: pretty;
+}
+
+.download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1.7rem;
+  min-height: 4rem;
+  padding: 0.95rem 2.3rem;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: clamp(1.35rem, 3vw, 1.6rem);
+  box-shadow: 0 12px 28px rgba(255, 90, 78, 0.28);
+}
+
+.download:visited {
+  color: var(--ink);
+}
+
+.download:hover {
+  background: var(--coral-hover);
+}
+
+.download:active {
+  transform: translateY(1px);
+}
+
+.download svg {
+  display: block;
+}
+
+.installer {
+  margin-top: 0.85rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.block {
+  margin-top: 4.5rem;
+}
+
+h2 {
+  font-size: clamp(1.85rem, 3vw, 2.4rem);
+  margin-bottom: 1.2rem;
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--field);
+  box-shadow: var(--shadow);
+}
+
+figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.feature {
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.15rem 1.15rem 1.25rem;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.85rem;
+  border-radius: 12px;
+  background: var(--coral);
+  color: var(--ink);
+}
+
+.icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+h3 {
+  font-size: 1.22rem;
+  margin-bottom: 0.35rem;
+}
+
+.feature p {
+  color: var(--muted);
+}
+
+.update {
+  margin-top: 0.85rem;
+  padding: 1rem 1.15rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--coral);
+  border-radius: 14px;
+}
+
+.install ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.install li {
+  position: relative;
+  padding: 1rem 1.15rem 1rem 3.6rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.install li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0.95rem;
+  top: 1.05rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--ink);
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.8rem;
+  text-align: center;
+}
+
+footer {
+  margin-top: 4rem;
+  padding: 1.4rem 0 2.4rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 720px) {
+  .features-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .shots {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    width: min(var(--content), calc(100% - 1.5rem));
+  }
+
+  .hero {
+    padding-top: 1.6rem;
+  }
+
+  .block {
+    margin-top: 3rem;
+  }
+
+  .download {
+    width: 100%;
+  }
+
+  footer {
+    margin-top: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
